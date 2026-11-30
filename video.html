@@ -55,7 +55,7 @@ textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .tel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px}
 .usd{position:relative}.usd span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.usd input{padding-left:30px;padding-right:56px}.usd small{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8125rem}
+.usd input{padding-left:30px;padding-right:76px}.usd small{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8125rem}
 .boton{margin-top:4px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;background:var(--accent);color:var(--on-accent);padding:15px;border-radius:14px}
 .boton:disabled{opacity:.6}
 .msg{min-height:1.2em;font-size:.875rem;color:var(--muted);text-align:center;margin:0}
@@ -83,8 +83,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
       <input name="telefono" type="tel" inputmode="numeric" placeholder="300 123 4567" autocomplete="tel-national" required maxlength="20"></div></label>
         <label>Cuéntame tu idea<span class="ayuda">¿Qué quieres comunicar? Pon el link de tu marca, Instagram, web o un video de referencia.</span>
       <textarea name="idea" required maxlength="2000"></textarea></label>
-    <label>Tu presupuesto
-      <div class="usd"><span>$</span><input name="presupuesto" type="number" inputmode="decimal" min="1" step="any" placeholder="300" required><small>USD</small></div></label>
+    <label>Tu presupuesto en dólares (USD)
+      <div class="usd"><span>$</span><input name="presupuesto" type="number" inputmode="decimal" min="1" step="any" placeholder="Ej. 300" required><small>dólares</small></div></label>
     <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="boton" type="submit">Enviar solicitud</button>
     <p class="msg" id="m" role="status"></p>
@@ -97,7 +97,7 @@ const f=document.getElementById('f'),m=document.getElementById('m');
 f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';m.textContent='';
 const d=Object.fromEntries(new FormData(f));
 if(!d.nombre.trim()||!d.idea.trim()||d.telefono.replace(/\D/g,'').length<6){m.className='msg err';m.textContent='Revisa tu nombre, WhatsApp e idea.';return}
-if(!(parseFloat(d.presupuesto)>=1)){m.className='msg err';m.textContent='El presupuesto debe ser de 1 USD o más.';return}
+if(!(parseFloat(d.presupuesto)>=1)){m.className='msg err';m.textContent='El presupuesto debe ser de 1 dólar o más.';return}
 const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';
 try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,tipo:'video'})});
 if(!r.ok)throw 0;f.style.display='none';document.getElementById('ok').style.display='block'}
