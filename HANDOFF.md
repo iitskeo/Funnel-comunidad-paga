@@ -187,3 +187,10 @@ Datos reales del usuario (7 nov): 2,315 en la biblioteca, 46 en Plus (no se mues
 - 9 nov: todos los títulos de sección (.h) usan el mismo estilo que el h1 (Bricolage 800, 2.375rem) con la última parte en menta (<em>). La pregunta de la objeción queda más chica a propósito (.h--cita).
 - 9 nov (b): 'Lo que dicen' es un carrusel con scroll lateral (2 reseñas de Whop + 5 mensajes del chat, ortografía corregida). '¿Por qué confiar en mí?' con textos ampliados a partir de lo que contó el usuario (años en software, apps y automatización, IA desde el día uno; contenido para ayudar; actualizarse juntos; biblioteca).
 - 9 nov (c): orden final: heroe, resultados, lo que incluye, 'Únete hoy' (tarjetas Plus arriba y Biblioteca abajo, en el lugar que ocupaba 'Los detalles', que se eliminó), lo que dicen, por qué confiar en mí, objeción, botón final 'Unirme a Plus'. Botón de la biblioteca dice solo 'Unirme'.
+
+## Página de links + formulario "Pídeme un video" (30 nov)
+- `links.html` → `/links.html` en el sitio (link del perfil de TikTok). Íconos Instagram/YouTube/correo, botón "Aprende a crear videos con IA" (→ `/inicio.html`) y "Trabajemos juntos → Pídeme un video" (→ `/video.html`). Las colaboraciones con marcas quedaron para una segunda fase.
+- `video.html`: formulario propio (nombre, WhatsApp con selector de país, idea, presupuesto USD ≥ 1, trampa anti-bots). Envía por `fetch` al Worker.
+- `worker/` (Cloudflare Worker `itskeo-leads`): valida y manda el mensaje a Telegram. El token del bot es secreto (`TG_TOKEN`, se guarda con `desplegar-worker.bat`); el chat id va en `wrangler.toml`. CORS solo para `https://itskeo1.whop.site`.
+- `desplegar-worker.bat`: login en Cloudflare, deploy, guarda el secreto y escribe la URL del Worker en `video.html` (`WORKER_URL`). Después, `publicar.bat`.
+- `copiar-a-whop.ps1` ya copia `links.html` y `video.html`.

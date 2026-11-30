@@ -13,6 +13,9 @@ New-Item -ItemType Directory -Force $public | Out-Null
 
 # La landing va como inicio.html: la ruta "/" de TanStack redirige ahí.
 Copy-Item (Join-Path $origen 'index.html') (Join-Path $public 'inicio.html') -Force
+# Página de links (para el perfil de TikTok) y su formulario: /links.html y /video.html.
+Copy-Item (Join-Path $origen 'links.html') (Join-Path $public 'links.html') -Force
+Copy-Item (Join-Path $origen 'video.html') (Join-Path $public 'video.html') -Force
 # Imágenes de la landing (img/ -> public/img/).
 New-Item -ItemType Directory -Force (Join-Path $public 'img') | Out-Null
 Copy-Item (Join-Path $origen 'img\*') (Join-Path $public 'img') -Force

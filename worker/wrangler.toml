@@ -1,0 +1,7 @@
+name = "itskeo-leads"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+TG_CHAT = "7674885383"
+# El token del bot NO va aquí: se guarda como secreto con desplegar-worker.bat
