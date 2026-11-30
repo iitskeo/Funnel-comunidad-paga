@@ -26,11 +26,12 @@ export default {
       return new Response("invalid", { status: 422, headers: cors });
 
     const texto =
-      `🎬 <b>Nuevo video</b>\n\n` +
-      `<b>${esc(String(d.nombre).trim().slice(0, 80))}</b>\n` +
-      `💵 ${esc(pres)} USD\n` +
-      `📱 <a href="https://wa.me/${cod}${tel}">+${cod} ${tel}</a>\n\n` +
-      `${esc(String(d.idea).trim().slice(0, 2000))}`;
+      `🎬 <b>Nuevo video</b>\n` +
+      `━━━━━━━━━━━━━━\n\n` +
+      `👤 <b>Nombre:</b> ${esc(String(d.nombre).trim().slice(0, 80))}\n` +
+      `💵 <b>Presupuesto:</b> ${esc(pres)} USD\n` +
+      `📱 <b>WhatsApp:</b> <a href="https://wa.me/${cod}${tel}">+${cod} ${tel}</a>\n\n` +
+      `💡 <b>Idea:</b>\n${esc(String(d.idea).trim().slice(0, 2000))}`;
 
     if (!env.TG_TOKEN) return new Response("falta TG_TOKEN", { status: 500, headers: cors });
     const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
