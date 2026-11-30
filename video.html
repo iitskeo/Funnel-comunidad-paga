@@ -89,7 +89,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   <div class="ok" id="ok"><h2>¡Listo! 🙌</h2><p class="sub">Recibí tu idea. Te escribo por WhatsApp pronto.</p></div>
 </main>
 <script>
-const WORKER_URL="WORKER_URL_AQUI";
+const WORKER_URL="https://itskeo-leads.kene00vargas.workers.dev";
 const f=document.getElementById('f'),m=document.getElementById('m');
 f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';m.textContent='';
 const d=Object.fromEntries(new FormData(f));
