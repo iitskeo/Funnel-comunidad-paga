@@ -32,11 +32,14 @@ export default {
       `📱 <a href="https://wa.me/${cod}${tel}">+${cod} ${tel}</a>\n\n` +
       `${esc(String(d.idea).trim().slice(0, 2000))}`;
 
+    if (!env.TG_TOKEN) return new Response("falta TG_TOKEN", { status: 500, headers: cors });
     const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: env.TG_CHAT, text: texto, parse_mode: "HTML", disable_web_page_preview: true }),
     });
-    return new Response(r.ok ? "ok" : "error", { status: r.ok ? 200 : 502, headers: cors });
+    if (r.ok) return new Response("ok", { headers: cors });
+    const e = await r.json().catch(() => ({}));
+    return new Response("telegram: " + (e.description || r.status), { status: 502, headers: cors });
   },
 };
