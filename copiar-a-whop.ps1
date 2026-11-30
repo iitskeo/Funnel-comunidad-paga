@@ -19,7 +19,10 @@ Copy-Item (Join-Path $origen 'video.html') (Join-Path $public 'video.html') -For
 # Imágenes de la landing (img/ -> public/img/).
 New-Item -ItemType Directory -Force (Join-Path $public 'img') | Out-Null
 Copy-Item (Join-Path $origen 'img\*') (Join-Path $public 'img') -Force
-Copy-Item (Join-Path $origen 'whop\index.tsx') (Join-Path $rutas 'index.tsx') -Force
+# Rutas con dirección limpia: /comunidad, /links, /video (sirven el .html de public/ sin mostrar la extensión).
+foreach ($r in 'index','links','video','comunidad') {
+  Copy-Item (Join-Path $origen "whop\$r.tsx") (Join-Path $rutas "$r.tsx") -Force
+}
 
 # Borrar del sitio lo que ya no se usa. IMPORTANTE: el funnel anterior (gracias.html, config.js)
 # vendía el plan viejo de 5 USD; si se queda en public/ sigue accesible por su URL.

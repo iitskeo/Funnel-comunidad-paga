@@ -194,3 +194,4 @@ Datos reales del usuario (7 nov): 2,315 en la biblioteca, 46 en Plus (no se mues
 - `worker/` (Cloudflare Worker `itskeo-leads`): valida y manda el mensaje a Telegram. El token del bot es secreto (`TG_TOKEN`, se guarda con `desplegar-worker.bat`); el chat id va en `wrangler.toml`. CORS solo para `https://itskeo1.whop.site`.
 - `desplegar-worker.bat`: login en Cloudflare, deploy, guarda el secreto y escribe la URL del Worker en `video.html` (`WORKER_URL`). Después, `publicar.bat`.
 - `copiar-a-whop.ps1` ya copia `links.html` y `video.html`.
+- Direcciones limpias: `/links`, `/video` y `/comunidad` (la landing; `/` redirige ahí). Son rutas TanStack (`whop/links.tsx`, `video.tsx`, `comunidad.tsx`) que sirven el .html de `public/` importado con `?raw`. Los `.html` siguen existiendo por compatibilidad. Si el build de Whop falla con estas rutas, revisar la versión de TanStack Start (API `server.handlers`).
