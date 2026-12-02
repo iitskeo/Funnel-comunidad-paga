@@ -22,7 +22,7 @@ export default {
     const tel = String(d.telefono || "").replace(/\D/g, "").replace(/^0+/, "");
     const cod = String(d.codigo || "").replace(/\D/g, "");
     const pres = parseFloat(d.presupuesto);
-    if (!String(d.nombre || "").trim() || !String(d.idea || "").trim() || tel.length < 6 || tel.length > 15 || !cod || !(pres >= 1))
+    if (!String(d.nombre || "").trim() || !String(d.idea || "").trim() || tel.length < 6 || tel.length > 15 || !cod || !(pres >= 80))
       return new Response("invalid", { status: 422, headers: cors });
 
     const texto =

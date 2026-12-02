@@ -69,6 +69,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .chip span{display:block;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.875rem;transition:all .15s}
 .chip input:checked+span{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 .chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.inc{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.inc__t{margin:0 0 12px;font-size:.9375rem;color:var(--muted)}.inc__t b{color:var(--accent);font-family:var(--display);font-size:1.25rem}
+.inc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.inc li{position:relative;padding-left:26px;font-size:.9375rem;line-height:1.4}
+.inc li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg) scale(.9)}
+.inc__o{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);line-height:1.5}.inc__o b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -83,12 +89,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
       <input name="telefono" type="tel" inputmode="numeric" placeholder="300 123 4567" autocomplete="tel-national" required maxlength="20"></div></label>
         <label>Cuéntame tu idea<span class="ayuda">¿Qué quieres comunicar? Pon el link de tu marca, Instagram, web o un video de referencia.</span>
       <textarea name="idea" required maxlength="2000"></textarea></label>
-    <label>Tu presupuesto en dólares
-      <div class="usd"><span>$</span><input name="presupuesto" type="number" inputmode="decimal" min="1" step="any" placeholder="Ej. 300" required><small>USD</small></div></label>
+    <label>Tu presupuesto en dólares<span class="ayuda">Mínimo 80 USD.</span>
+      <div class="usd"><span>$</span><input name="presupuesto" type="number" inputmode="decimal" min="80" step="any" placeholder="Ej. 100" required><small>USD</small></div></label>
     <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="boton" type="submit">Enviar solicitud</button>
     <p class="msg" id="m" role="status"></p>
   </form>
+  <section class="inc" aria-label="Qué incluye">
+    <p class="inc__t">Desde <b>80 USD</b> · motion de 15 a 20 segundos</p>
+    <ul>
+      <li>Animación a tu medida, pensada para tu marca o idea</li>
+      <li>2 rondas de cambios incluidas</li>
+      <li>Formato 16:9 o 9:16, el que prefieras</li>
+      <li>Afinamos la idea por WhatsApp antes de empezar</li>
+    </ul>
+    <p class="inc__o"><b>¿Otro estilo?</b> También hago videos de cualquier estilo. Cada tipo de video se cotiza diferente. Cuéntame qué imaginas.</p>
+  </section>
   <div class="ok" id="ok"><h2>¡Listo! 🙌</h2><p class="sub">Recibí tu idea. Te escribo por WhatsApp pronto.</p></div>
 </main>
 <script>
@@ -97,7 +113,7 @@ const f=document.getElementById('f'),m=document.getElementById('m');
 f.addEventListener('submit',async e=>{e.preventDefault();m.className='msg';m.textContent='';
 const d=Object.fromEntries(new FormData(f));
 if(!d.nombre.trim()||!d.idea.trim()||d.telefono.replace(/\D/g,'').length<6){m.className='msg err';m.textContent='Revisa tu nombre, WhatsApp e idea.';return}
-if(!(parseFloat(d.presupuesto)>=1)){m.className='msg err';m.textContent='El presupuesto debe ser de 1 dólar o más.';return}
+if(!(parseFloat(d.presupuesto)>=80)){m.className='msg err';m.textContent='El mínimo es de 80 dólares.';return}
 const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';
 try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,tipo:'video'})});
 if(!r.ok)throw 0;f.style.display='none';document.getElementById('ok').style.display='block'}
